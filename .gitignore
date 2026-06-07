@@ -1,0 +1,32 @@
+# Maven
+target/
+.m2/
+
+# Logs
+*.log
+*.tmp
+logs/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.jar
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Spring Boot
+application-local.yml
+application-dev.yml
+application-prod.yml
+
+# Maven settings (contains local paths)
+maven-settings.xml

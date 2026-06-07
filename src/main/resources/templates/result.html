@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI小说转剧本工具 - 结果</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">AI小说转剧本工具</a>
+        <div class="navbar-nav">
+            <a class="nav-link" href="/input">输入</a>
+            <a class="nav-link" href="/history">历史</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-5">
+    <div class="bg-white border rounded p-4 mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+                <h1 class="h4 mb-1">AI生成剧本预览</h1>
+                <small class="text-secondary" th:text="'生成时间：' + ${#temporals.format(record.createTime, 'yyyy-MM-dd HH:mm:ss')}">生成时间</small>
+            </div>
+            <div class="d-flex gap-2">
+                <a class="btn btn-outline-dark" th:href="@{/script/export-page/{id}(id=${record.id})}">导出页</a>
+                <a class="btn btn-outline-primary" th:href="@{/script/export/{id}/txt(id=${record.id})}">导出 TXT</a>
+                <a class="btn btn-outline-success" th:href="@{/script/export/{id}/md(id=${record.id})}">导出 MD</a>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-12">
+                <div class="border rounded p-3 h-100">
+                    <div class="d-flex flex-wrap justify-content-between gap-2">
+                        <strong>AI分析摘要</strong>
+                        <span class="badge text-bg-primary" th:text="${record.engineName}">AI Engine</span>
+                    </div>
+                    <p class="mb-0 text-secondary mt-2" th:text="${record.analysisSummary}">AI分析摘要</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="border rounded p-3 h-100">
+                    <strong>角色</strong>
+                    <p class="mb-0 text-secondary" th:text="${#strings.isEmpty(record.roles) ? '暂无' : record.roles}">角色</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="border rounded p-3 h-100">
+                    <strong>场景</strong>
+                    <p class="mb-0 text-secondary" th:text="${#strings.isEmpty(record.scenes) ? '暂无' : record.scenes}">场景</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="border rounded p-3 h-100">
+                    <strong>置信度</strong>
+                    <p class="mb-0 text-secondary" th:text="${record.confidenceScore} + '%'">0%</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="border rounded p-3 h-100">
+                    <strong>对白段落</strong>
+                    <p class="mb-0 text-secondary" th:text="${record.dialogueCount}">0</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="border rounded p-3 h-100">
+                    <strong>旁白段落</strong>
+                    <p class="mb-0 text-secondary" th:text="${record.narrationCount}">0</p>
+                </div>
+            </div>
+        </div>
+
+        <pre class="border rounded bg-light p-3 mb-0" style="white-space: pre-wrap;" th:text="${record.scriptText}">剧本正文</pre>
+    </div>
+
+    <div class="d-flex gap-2">
+        <a class="btn btn-primary" href="/input">继续转换</a>
+        <a class="btn btn-outline-secondary" href="/history">查看历史</a>
+    </div>
+</main>
+</body>
+</html>

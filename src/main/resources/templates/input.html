@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI小说转剧本工具 - 输入</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">AI小说转剧本工具</a>
+        <div class="navbar-nav">
+            <a class="nav-link active" href="/input">输入</a>
+            <a class="nav-link" href="/history">历史</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-5">
+    <div class="bg-white border rounded p-4">
+        <h1 class="h4 mb-3">输入小说段落</h1>
+        <p class="text-secondary">AI 引擎会分析文本中的角色、场景、对白和旁白，并生成标准剧本格式。</p>
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}">错误</div>
+        <form action="/script/convert" method="post">
+            <div class="mb-3">
+                <label for="novelText" class="form-label">小说文本</label>
+                <textarea id="novelText"
+                          name="novelText"
+                          class="form-control"
+                          rows="14"
+                          required
+                          th:text="${sampleText}"></textarea>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">AI生成剧本</button>
+                <a class="btn btn-outline-secondary" href="/">返回首页</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>
